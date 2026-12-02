@@ -1,4 +1,5 @@
 const URL_API = "https://fakestoreapi.com/products";
+let listaProdutos = [];
 
 async function buscarProdutos() {
   const containerProdutos = document.getElementById("produtos");
@@ -10,9 +11,9 @@ async function buscarProdutos() {
       throw new Error(`Erro HTTP: ${resposta.status}`);
     }
 
-    const produtos = await resposta.json();
+   listaProdutos = await resposta.json();
 
-    exibirProdutos(produtos);
+    exibirProdutos(listaProdutos);
   } catch (error) {
     containerProdutos.textContent =
       "Erro ao carregar produtos. Tente novamente mais tarde.";
@@ -30,6 +31,20 @@ function exibirProdutos(produtos) {
     const card = criarCardProduto(produto);
     containerProdutos.appendChild(card);
   }
+}
+
+function filtrarProdutos() {
+  const categoria =
+    document.getElementById("categoria").value;
+
+  const produtosFiltrados =
+    categoria === "all"
+      ? listaProdutos
+      : listaProdutos.filter(function (produto) {
+          return produto.category === categoria;
+        });
+
+  exibirProdutos(produtosFiltrados);
 }
 
 function criarCardProduto(produto) {
@@ -87,5 +102,13 @@ function adicionarAoCarrinho(produto) {
 
   console.log("Produto adicionado:", produto.title);
 }
+
+const seletorCategoria =
+  document.getElementById("categoria");
+
+seletorCategoria.addEventListener(
+  "change",
+  filtrarProdutos
+);
 
 buscarProdutos();
