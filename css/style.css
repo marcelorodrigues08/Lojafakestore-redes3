@@ -137,3 +137,46 @@ body {
   outline: 3px solid #ff9800;
   outline-offset: 2px;
 }
+
+.filtro-categorias {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  padding: 16px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px #00000010;
+}
+
+.filtro-categorias label {
+  font-weight: bold;
+}
+
+.filtro-categorias select {
+  min-width: 220px;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: white;
+  color: #333;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.filtro-categorias select:focus-visible {
+  outline: 3px solid #1976d2;
+  outline-offset: 2px;
+}
+
+@media (max-width: 500px) {
+  .filtro-categorias {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filtro-categorias select {
+    width: 100%;
+    min-width: 0;
+  }
+}
