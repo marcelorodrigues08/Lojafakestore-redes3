@@ -180,3 +180,28 @@ body {
     min-width: 0;
   }
 }
+.pesquisa-produtos {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 20px 0;
+}
+
+.pesquisa-produtos label {
+  font-weight: bold;
+}
+
+.pesquisa-produtos input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: white;
+  color: #333;
+  font-size: 14px;
+}
+
+.pesquisa-produtos input:focus-visible {
+  outline: 3px solid #1976d2;
+  outline-offset: 2px;
+}
